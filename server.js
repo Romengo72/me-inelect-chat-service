@@ -12,7 +12,12 @@ app.use(cors());
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
-    origin: ["http://localhost:5173", "https://www.me-inelect-online.cm", "https://me-inelect-online.cm"],
+    origin: [
+      "http://localhost:5173",
+      "https://me-inelect-online.onrender.com",
+      "https://www.me-inelect-online.cm",
+      "https://me-inelect-online.cm"
+    ],
     methods: ["GET", "POST"]
   }
 });
@@ -41,6 +46,11 @@ io.on('connection', (socket) => {
   socket.on('disconnect', () => {
     console.log(`🔴 Un employé s'est déconnecté : ${socket.id}`);
   });
+
+  socket.on('leave_room', (data) => {
+  socket.leave(data.room);
+  console.log(`${socket.id} a quitté la salle : ${data.room}`);
+});
 });
 
 const PORT = process.env.PORT || 4000;
